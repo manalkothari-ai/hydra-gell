@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HydraJelly ORS+ | Product Launch</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#121a2d;
+      --muted:#8aa0c8;
+      --text:#eaf2ff;
+      --brand:#4aa3ff;
+      --brand2:#39e6c6;
+      --warn:#ffb020;
+      --ok:#50fa7b;
+      --danger:#ff5470;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1100px 700px at 15% 0%, rgba(74,163,255,.18), transparent 50%),
+                  radial-gradient(900px 600px at 90% 20%, rgba(57,230,198,.16), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1180px;margin:0 auto;padding:0 18px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(12px);
+      background: rgba(11,18,32,.55);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .logo{
+      display:flex; gap:10px; align-items:center;
+      font-weight:800; letter-spacing:.4px;
+    }
+    .logo-badge{
+      width:36px;height:36px;border-radius:12px;
+      background: linear-gradient(135deg,var(--brand),var(--brand2));
+      display:grid;place-items:center;
+      box-shadow: var(--shadow);
+      font-weight:900;
+      color:#04101c;
+    }
+
+    .nav-links{display:flex; gap:16px; align-items:center}
+    .nav-links a{
+      color: var(--muted);
+      padding:8px 10px;
+      border-radius: 12px;
+      transition:.2s;
+      font-weight:600;
+      font-size:14px;
+    }
+    .nav-links a:hover{color:var(--text); background: rgba(255,255,255,.06)}
+    .btn{
+      border:none; cursor:pointer;
+      padding:10px 14px;
+      border-radius: 14px;
+      font-weight:800;
+      transition:.2s;
+      display:inline-flex;
+      gap:10px; align-items:center;
+    }
+    .btn-primary{
+      background: linear-gradient(135deg,var(--brand),var(--brand2));
+      color:#02111c;
+      box-shadow: 0 16px 40px rgba(74,163,255,.15);
+    }
+    .btn-primary:hover{transform: translateY(-1px)}
+    .btn-ghost{
+      background: rgba(255,255,255,.07);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .btn-ghost:hover{background: rgba(255,255,255,.10)}
+
+    /* Hero */
+    .hero{padding:54px 0 24px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:26px;
+      align-items:center;
+    }
+    .tag{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-weight:700;
+      font-size:13px;
+    }
+    .tag i{
+      width:10px;height:10px;border-radius:999px;
+      background: linear-gradient(135deg,var(--brand),var(--brand2));
+      display:inline-block;
+    }
+    h1{
+      font-size: clamp(32px, 4vw, 54px);
+      line-height:1.05;
+      margin:16px 0 10px;
+      letter-spacing:-.8px;
+    }
+    .subtitle{
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 58ch;
+      margin: 0 0 18px;
+    }
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap}
+    .stats{
+      display:flex; gap:14px; flex-wrap:wrap;
+      margin-top:18px;
+    }
+    .stat{
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding:12px 14px;
+      min-width: 160px;
+    }
+    .stat .n{font-size:20px;font-weight:900}
+    .stat .t{color:var(--muted);font-weight:700;font-size:13px}
+
+    .card{
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .product-card{padding:18px}
+    .product-visual{
+      height:260px;
+      border-radius: 18px;
+      background:
+        radial-gradient(180px 180px at 30% 30%, rgba(74,163,255,.45), transparent 55%),
+        radial-gradient(220px 220px at 70% 60%, rgba(57,230,198,.35), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+      display:grid;place-items:center;
+      position:relative;
+    }
+    .tube{
+      width:150px;height:210px;border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.12));
+      border: 1px solid rgba(255,255,255,.20);
+      transform: rotate(-10deg);
+      position:relative;
+      overflow:hidden;
+    }
+    .tube:before{
+      content:"";
+      position:absolute; inset:-40% -30%;
+      background: linear-gradient(135deg,var(--brand),var(--brand2));
+      transform: rotate(18deg);
+      opacity:.35;
+    }
+    .tube-label{
+      position:absolute; left:14px; right:14px; bottom:18px;
+      background: rgba(4,16,28,.70);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 16px;
+      padding:12px;
+      backdrop-filter: blur(10px);
+    }
+    .tube-label .b{font-weight:900;font-size:14px}
+    .tube-label .s{color:var(--muted);font-weight:700;font-size:12px}
+
+    .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .pill{
+      padding:8px 12px;
+      border-radius: 999px;
+      font-weight:800;
+      font-size:12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      color:var(--muted);
+    }
+
+    section{padding:34px 0}
+    .section-title{
+      display:flex; align-items:end; justify-content:space-between; gap:14px;
+      margin-bottom:16px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: clamp(22px,2.2vw,30px);
+      letter-spacing:-.3px;
+    }
+    .section-title p{margin:0;color:var(--muted);max-width:70ch;font-weight:600}
+
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .mini-card{
+      padding:16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.09);
+    }
+    .mini-card h3{margin:10px 0 8px}
+    .mini-card p{margin:0;color:var(--muted);font-weight:600}
+    .icon{
+      width:40px;height:40px;border-radius:14px;
+      display:grid;place-items:center;
+      background: linear-gradient(135deg, rgba(74,163,255,.22), rgba(57,230,198,.18));
+      border:1px solid rgba(255,255,255,.12);
+      font-weight:900;
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .list{
+      margin:0; padding-left:18px;
+      color:var(--muted);
+      font-weight:700;
+    }
+    .list li{margin:7px 0}
+
+    .pricing{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:14px;
+    }
+    .price-card{
+      padding:18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.09);
+      position:relative;
+      overflow:hidden;
+    }
+    .price-card.best{
+      border: 1px solid rgba(57,230,198,.35);
+      box-shadow: 0 26px 70px rgba(57,230,198,.12);
+    }
+    .price-card .label{
+      color: var(--muted);
+      font-weight:800;
+      font-size:13px;
+    }
+    .price{
+      font-size:38px;
+      font-weight:1000;
+      margin:8px 0 10px;
+      letter-spacing:-1px;
+    }
+    .muted{color:var(--muted);font-weight:700}
+    .divider{height:1px;background:rgba(255,255,255,.08);margin:14px 0}
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      font-weight:800;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .reviews{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:14px;
+    }
+    .review{
+      padding:16px;
+      border-radius: 20px;
+      border:1px solid rgba(255,255,255,.09);
+      background: rgba(255,255,255,.05);
+    }
+    .review .name{font-weight:900;margin-top:10px}
+    .stars{color: var(--warn); font-weight:900}
+
+    .faq{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    details{
+      border:1px solid rgba(255,255,255,.09);
+      background: rgba(255,255,255,.05);
+      border-radius: 18px;
+      padding:14px 14px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:900;
+      list-style:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    details p{margin:10px 0 0;color:var(--muted);font-weight:650}
+
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:start;
+    }
+    form{
+      padding:16px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.09);
+    }
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      margin:8px 0 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(4,16,28,.50);
+      color: var(--text);
+      outline:none;
+      font-weight:650;
+    }
+    textarea{min-height:110px;resize:vertical}
+
+    .toast{
+      position:fixed;
+      right:18px; bottom:18px;
+      background: rgba(4,16,28,.85);
+      border:1px solid rgba(255,255,255,.12);
+      padding:12px 14px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      transform: translateY(20px);
+      opacity:0;
+      pointer-events:none;
+      transition:.25s;
+      max-width: 330px;
+    }
+    .toast.show{opacity:1; transform: translateY(0)}
+    footer{
+      padding:22px 0 32px;
+      color: var(--muted);
+      font-weight:650;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns:1fr; gap:16px}
+      .grid-3{grid-template-columns:1fr}
+      .split{grid-template-columns:1fr}
+      .pricing{grid-template-columns:1fr}
+      .reviews{grid-template-columns:1fr}
+      .faq{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .nav-links{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="container nav-inner">
+      <div class="logo">
+        <div class="logo-badge">H+</div>
+        <div>
+          <div style="font-size:14px;opacity:.95;">HydraJelly ORS+</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:700;">Ready-to-Eat ORS Jelly</div>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#product">Product</a>
+        <a href="#features">Features</a>
+        <a href="#composition">Composition</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <button class="btn btn-ghost" onclick="scrollToSection('contact')">Launch Enquiry</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero container">
+    <div class="hero-grid">
+      <div>
+        <span class="tag"><i></i> Innovative Pharma Launch • WHO ORS Based</span>
+        <h1>Hydration that you can <span style="background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent;">eat</span>.</h1>
+        <p class="subtitle">
+          Introducing <b>HydraJelly ORS+</b> — a ready-to-eat ORS jelly designed for fast hydration
+          during diarrhea, vomiting, heat exhaustion and travel dehydration.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="scrollToSection('pricing')">View Pricing</button>
+          <button class="btn btn-ghost" onclick="scrollToSection('features')">Why it’s Innovative</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="n">0%</div>
+            <div class="t">No mixing, no water</div>
+          </div>
+          <div class="stat">
+            <div class="n">150g</div>
+            <div class="t">Squeeze pack format</div>
+          </div>
+          <div class="stat">
+            <div class="n">3</div>
+            <div class="t">Flavours available</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card product-card" id="product">
+        <div class="product-visual">
+          <div class="tube">
+            <div class="tube-label">
+              <div class="b">HydraJelly ORS+</div>
+              <div class="s">Ready-to-Eat ORS Jelly</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="badge-row">
+          <span class="pill">WHO ORS Based</span>
+          <span class="pill">Kid-friendly</span>
+          <span class="pill">Travel safe</span>
+          <span class="pill">Faster hydration</span>
+        </div>
+
+        <div class="divider"></div>
+        <p class="muted" style="margin:0">
+          Designed for modern lifestyles. Trusted medical formulation. Innovative dosage form.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- FEATURES -->
+  <section class="container" id="features">
+    <div class="section-title">
+      <div>
+        <h2>Key Features</h2>
+        <p>What makes HydraJelly ORS+ different from regular ORS sachets.</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="mini-card">
+        <div class="icon">⚡</div>
+        <h3>Instant Use</h3>
+        <p>No need to mix water. Just open and consume.</p>
+      </div>
+      <div class="mini-card">
+        <div class="icon">🧳</div>
+        <h3>Travel Friendly</h3>
+        <p>Perfect for buses, trains, schools, office and flights.</p>
+      </div>
+      <div class="mini-card">
+        <div class="icon">👶</div>
+        <h3>Kid + Elder Friendly</h3>
+        <p>Easier than tablets or ORS solution for sensitive patients.</p>
+      </div>
+      <div class="mini-card">
+        <div class="icon">🩺</div>
+        <h3>Medical Trust</h3>
+        <p>ORS-based electrolyte balance for dehydration recovery.</p>
+      </div>
+      <div class="mini-card">
+        <div class="icon">🍊</div>
+        <h3>Taste Acceptability</h3>
+        <p>Flavours: Lemon, Orange, Mango for better compliance.</p>
+      </div>
+      <div class="mini-card">
+        <div class="icon">✅</div>
+        <h3>Controlled Dose</h3>
+        <p>Pre-measured pack helps prevent mixing errors.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPOSITION -->
+  <section class="container" id="composition">
+    <div class="section-title">
+      <div>
+        <h2>Composition & Usage</h2>
+        <p>WHO principle ORS format in modern jelly dosage form.</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="mini-card">
+        <h3>Core Formula (ORS Electrolytes)</h3>
+        <ul class="list">
+          <li>Sodium Chloride</li>
+          <li>Potassium Chloride</li>
+          <li>Glucose (ORS principle)</li>
+          <li>Citrate / Bicarbonate support</li>
+          <li>Purified base + jelly stabilizer</li>
+        </ul>
+      </div>
+
+      <div class="mini-card">
+        <h3>How to Use</h3>
+        <ul class="list">
+          <li>Open cap / tear-off top</li>
+          <li>Consume directly (no water needed)</li>
+          <li>Use after vomiting/diarrhea/heat exhaustion</li>
+          <li>Store in cool place, avoid direct sunlight</li>
+        </ul>
+        <div class="divider"></div>
+        <span class="chip">⚠️ Always consult doctor for infants or severe dehydration.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="container" id="pricing">
+    <div class="section-title">
+      <div>
+        <h2>Pricing & Packs</h2>
+        <p>Affordable mass market pricing with retailer-friendly margins.</p>
+      </div>
+    </div>
+
+    <div class="pricing">
+      <div class="price-card">
+        <div class="label">Trial Pack</div>
+        <div class="price">₹15</div>
+        <div class="muted">70g mini pack</div>
+        <div class="divider"></div>
+        <ul class="list">
+          <li>Best for first-time users</li>
+          <li>School/clinic sampling</li>
+          <li>Easy impulse purchase</li>
+        </ul>
+      </div>
+
+      <div class="price-card best">
+        <div class="label">Best Seller</div>
+        <div class="price">₹35</div>
+        <div class="muted">150g squeeze pack</div>
+        <div class="divider"></div>
+        <ul class="list">
+          <li>Most recommended pack</li>
+          <li>Travel dehydration support</li>
+          <li>Best value ORS format</li>
+        </ul>
+        <div class="divider"></div>
+        <button class="btn btn-primary" onclick="scrollToSection('contact')">Enquire Bulk Order</button>
+      </div>
+
+      <div class="price-card">
+        <div class="label">Family Combo</div>
+        <div class="price">₹199</div>
+        <div class="muted">Pack of 6 (150g)</div>
+        <div class="divider"></div>
+        <ul class="list">
+          <li>Home essential (summer)</li>
+          <li>High repeat purchase</li>
+          <li>Best for retailers</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="container" id="reviews">
+    <div class="section-title">
+      <div>
+        <h2>Customer Feedback (Demo)</h2>
+        <p>For launch presentation: reviews shown as prototype testimonials.</p>
+      </div>
+    </div>
+
+    <div class="reviews">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <div class="muted">“My kid hates ORS water. Jelly is easier!”</div>
+        <div class="name">— Parent user</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <div class="muted">“Very useful while traveling. No water needed.”</div>
+        <div class="name">— Traveller</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★☆</div>
+        <div class="muted">“Great concept, should be in every medical store.”</div>
+        <div class="name">— Pharmacist</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="container" id="faq">
+    <div class="section-title">
+      <div>
+        <h2>FAQ</h2>
+        <p>Common doubts answered (helps in product launch explanation).</p>
+      </div>
+    </div>
+
+    <div class="faq">
+      <details open>
+        <summary>Is HydraJelly ORS+ a candy?</summary>
+        <p>No. It is a medical ORS-based electrolyte jelly. Branding is pharma-focused, not confectionery.</p>
+      </details>
+
+      <details>
+        <summary>When should it be used?</summary>
+        <p>During dehydration due to diarrhea, vomiting, heat exhaustion, weakness, travel dehydration.</p>
+      </details>
+
+      <details>
+        <summary>Is water needed?</summary>
+        <p>No. That’s the key innovation. It works without mixing water.</p>
+      </details>
+
+      <details>
+        <summary>Where will it be available?</summary>
+        <p>Pharmacies, clinics, hospitals, and online pharma marketplaces.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="container" id="contact">
+    <div class="section-title">
+      <div>
+        <h2>Launch Enquiry</h2>
+        <p>Use this form for distributor/retailer/college project demo enquiries.</p>
+      </div>
+    </div>
+
+    <div class="contact">
+      <form id="leadForm">
+        <label class="muted">Your Name</label>
+        <input required type="text" id="name" placeholder="Enter name" />
+
+        <label class="muted">Email / Phone</label>
+        <input required type="text" id="contactInfo" placeholder="Enter email or phone number" />
+
+        <label class="muted">Interested As</label>
+        <input required type="text" id="role" placeholder="Example: Distributor / Retailer / Student Project" />
+
+        <label class="muted">Message</label>
+        <textarea required id="message" placeholder="Write message..."></textarea>
+
+        <button class="btn btn-primary" type="submit">Submit Enquiry</button>
+        <button class="btn btn-ghost" type="button" onclick="downloadBrochure()">Download Brochure</button>
+      </form>
+
+      <div class="mini-card">
+        <h3>Launch Highlights</h3>
+        <ul class="list">
+          <li>Innovative ORS jelly dosage form</li>
+          <li>MRP ₹35 (150g squeeze pack)</li>
+          <li>High retailer repeat-sales category</li>
+          <li>Best for summer + travel seasons</li>
+          <li>Pharma + FMCG style packaging</li>
+        </ul>
+        <div class="divider"></div>
+        <span class="chip">📍 Distribution-ready model for India market</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div>© <span id="year"></span> HydraJelly ORS+ • Product Launch Website (Demo)</div>
+      <div>Made for college project • Pharma innovation concept</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Utilities
+    function scrollToSection(id){
+      document.getElementById(id).scrollIntoView({behavior:"smooth"});
+    }
+
+    function toast(msg){
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    // Form handling
+    document.getElementById("leadForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const contactInfo = document.getElementById("contactInfo").value.trim();
+      const role = document.getElementById("role").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      // Demo: store leads in localStorage
+      const lead = {
+        name, contactInfo, role, message,
+        time: new Date().toLocaleString()
+      };
+
+      const leads = JSON.parse(localStorage.getItem("hydrajelly_leads") || "[]");
+      leads.unshift(lead);
+      localStorage.setItem("hydrajelly_leads", JSON.stringify(leads));
+
+      toast("✅ Enquiry submitted successfully!");
+      this.reset();
+    });
+
+    // Download brochure (auto creates a TXT brochure file)
+    function downloadBrochure(){
+      const brochure = `
+HYDRAJELLY ORS+ (Ready-to-Eat ORS Jelly)
+Tagline: Hydration that you can eat.
+
+KEY USP:
+- No mixing, no water needed
+- ORS electrolyte balance (WHO principle)
+- Travel-friendly squeeze pack
+- Kid & elder friendly
+- Flavours: Lemon / Orange / Mango
+
+PACKS:
+- 70g Trial Pack: ₹15
+- 150g Best Seller: ₹35
+- Combo Pack of 6: ₹199
+
+TARGET:
+- Kids, travellers, summer dehydration, diarrhea/vomiting recovery
+
+CONTACT:
+For distribution / bulk orders: (Demo website)
+      `.trim();
+
+      const blob = new Blob([brochure], {type:"text/plain"});
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "HydraJelly_Brochure.txt";
+      a.click();
+
+      URL.revokeObjectURL(url);
+      toast("📄 Brochure downloaded!");
+    }
+
+    // Set year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
